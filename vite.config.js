@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite';
 
+import { fingerprintPublicFiles } from './lib/fingerprint_public_files.js';
+
 export default defineConfig({
   appType: 'spa',
   base: '/',
@@ -25,4 +27,7 @@ export default defineConfig({
       sourcemap: true,
     }
   },
+  plugins: [
+    fingerprintPublicFiles(),
+  ],
 });

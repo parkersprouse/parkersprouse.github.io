@@ -9,7 +9,7 @@ import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 
 const exts = ['.cjs', '.js', '.mjs'];
-const node_files = exts.map((ext) => `bin/**/*${ext}`);
+const node_files = exts.map((ext) => `{bin,lib}/**/*${ext}`);
 const browser_files = exts.map((ext) => `scripts/**/*${ext}`);
 
 /**
