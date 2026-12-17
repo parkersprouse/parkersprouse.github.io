@@ -35,7 +35,7 @@ jobs:
       - name: Install PNPM
         uses: pnpm/setup@v3
         with:
-          run_install: true
+          install: true
 
       # BUILD STEP 4 // TOTAL STEP 4 #
       - name: Build Site

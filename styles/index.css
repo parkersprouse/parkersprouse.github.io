@@ -71,12 +71,6 @@
   background-color: var(--text-color);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  * {
-    transition: all 0.15s ease;
-  }
-}
-
 html, body {
   min-height: 100%;
   min-height: 100vh;
@@ -157,8 +151,23 @@ ul {
   align-items: center;
   justify-content: flex-start;
 
+  & .list-entry-label {
+    flex-shrink: 0;
+  }
+
+  &::after {
+    width: 100%;
+    border-top: 1px solid var(--svg-alt-hover-color);
+    visibility: hidden;
+  }
+
   @media screen and (hover: hover) {
     &:hover {
+      &::after {
+        content: '';
+        visibility: visible;
+      }
+
       & > svg.duotone {
         & path.duotone--secondary {
           fill: var(--svg-alt-hover-color);
