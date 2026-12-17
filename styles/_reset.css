@@ -35,12 +35,11 @@ body {
   padding: 0;
 
   font-weight: normal;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-wrap: balance;
   text-rendering: optimizeLegibility;
 
-  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :where(canvas, img, picture, video) {
@@ -212,6 +211,7 @@ body {
 :where(button, [type='button'], [type='reset'], [type='submit']) {
   padding: 1px 6px;
   -webkit-appearance: button;
+  appearance: auto;
 
   &:not(:disabled) {
     cursor: pointer;
@@ -255,6 +255,7 @@ body {
 
 :where([type='search']) {
   -webkit-appearance: textfield;
+  appearance: textfield;
   outline-offset: -2px;
 }
 

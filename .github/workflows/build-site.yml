@@ -1,5 +1,3 @@
-# This Action isn't currently in use - use the `pnpm run deploy` script instead
-
 name: Build Site
 
 on:
@@ -17,44 +15,50 @@ concurrency:
   group: 'pages'
 
 jobs:
-  configure_build_deploy:
+  build:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      # STEP 1 #
+      # BUILD STEP 1 // TOTAL STEP 1 #
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      # STEP 2 #
+      # BUILD STEP 2 // TOTAL STEP 2 #
       - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
-      # STEP 3 #
+      # BUILD STEP 3 // TOTAL STEP 3 #
       - name: Install PNPM
-        uses: pnpm/action-setup@v4
+        uses: pnpm/setup@v3
         with:
           run_install: true
-          version: 10
 
-      # STEP 4 #
+      # BUILD STEP 4 // TOTAL STEP 4 #
       - name: Build Site
         run: pnpm run build
 
-      # STEP 5 #
+      # BUILD STEP 5 // TOTAL STEP 5 #
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
-      # STEP 6 #
+      # BUILD STEP 6 // TOTAL STEP 6 #
       - name: Upload artifact packaged for Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
 
-      # STEP 7 #
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # DEPLOY STEP 1 // TOTAL STEP 7 #
       - name: Deploy artifact to Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

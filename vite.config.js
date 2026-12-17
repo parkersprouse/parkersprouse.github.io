@@ -18,7 +18,11 @@ export default defineConfig({
         customMedia: true,
       },
     },
-    devSourcemap: true,
     transformer: 'lightningcss',
+  },
+  dev: {
+    css: {
+      sourcemap: true,
+    }
   },
 });
