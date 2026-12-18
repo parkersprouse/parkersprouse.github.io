@@ -104,6 +104,10 @@ a {
   }
 }
 
+header {
+  margin: 0 0 1rem;
+}
+
 h1, h2 {
   margin-bottom: 1.5rem;
   padding: 0;
@@ -240,7 +244,7 @@ ul {
 }
 
 .subtitle {
-  margin: 0 0 1rem;
+  margin: 0;
 
   @media (--mobile) {
     font-size: 1.25rem;
