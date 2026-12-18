@@ -37,13 +37,12 @@
     "clean:dist": "rimraf -I -g dist"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.8",
     "@fontsource/rampart-one": "^5.2.8",
     "sanitize.css": "^13.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^9.39.5",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@stylistic/stylelint-plugin": "^4.0.0",
     "eslint": "^9.39.1",
