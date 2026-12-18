@@ -43,6 +43,7 @@
 
   --bg-color: #e4e4e7;
   --border-color: #09090b;
+  --border-muted-color: rgb(0 0 0 / 25%);
   --box-shadow-color: var(--border-color);
   --link-color: var(--text-color);
   --link-hover-color: #d1335b;
@@ -55,6 +56,7 @@
 .dark {
   --bg-color: #09090b; /* 18181b */
   --border-color: #3f3f46;
+  --border-muted-color: rgb(255 255 255 / 15%);
   --box-shadow-color: var(--border-color);
   --link-color: var(--text-color);
   --link-hover-color: #da5d7c;
@@ -91,6 +93,7 @@ body {
 }
 
 a {
+  cursor: pointer;
   color: var(--link-color);
   text-decoration: none;
 
@@ -115,6 +118,11 @@ ul {
   margin-bottom: 0;
   padding-left: 2rem;
   list-style-type: square;
+
+  & li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   &.blank-list {
     padding-left: 0;
@@ -192,8 +200,8 @@ ul {
 }
 
 .page-container {
-  width: 75%;
-  max-width: 75%;
+  width: 80%;
+  max-width: 80%;
   margin: 0 auto;
 
   @media (--desktop-lg) {
@@ -201,11 +209,11 @@ ul {
   }
 
   @media (--desktop-md) {
-    width: calc(1920px * 0.75);
+    width: calc(1920px * 0.80);
   }
 
   @media (--desktop-sm) {
-    width: calc(1280px * 0.75);
+    width: calc(1280px * 0.80);
   }
 
   @media (--mobile) {
@@ -264,6 +272,17 @@ ul {
     font-size: 1.05rem;
     font-weight: 600;
     font-variant: small-caps;
+  }
+
+  & .list-container-note {
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-muted-color);
+
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--text-muted-color);
+    text-align: right;
   }
 
   @media (--desktop-sm) {
