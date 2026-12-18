@@ -119,11 +119,6 @@ ul {
   padding-left: 2rem;
   list-style-type: square;
 
-  & li {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   &.blank-list {
     padding-left: 0;
     list-style-type: none;
@@ -158,19 +153,30 @@ ul {
   justify-content: flex-start;
 
   & .list-entry-label {
-    flex-shrink: 0;
+    overflow: hidden;
+
+    min-width: 0;
+
+    text-overflow: ellipsis;
+    text-overflow: '…';
+    white-space: nowrap;
   }
 
+  /* Always generated (just hidden) so it reserves its gap; otherwise hovering would shrink the label */
   &::after {
-    width: 100%;
+    content: '';
+
+    flex: 1 1 0;
+
+    min-width: 0;
     border-top: 2px dotted var(--link-hover-color);
+
     visibility: hidden;
   }
 
   @media screen and (hover: hover) {
     &:hover {
       &::after {
-        content: '';
         visibility: visible;
       }
 
@@ -258,6 +264,7 @@ ul {
   flex-basis: auto;
 
   width: calc(25% - 1.5rem);
+  min-width: 0;
   padding: 1rem;
   border: 1px solid var(--border-color);
 
