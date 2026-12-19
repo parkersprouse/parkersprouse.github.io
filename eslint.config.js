@@ -224,10 +224,6 @@ export default [
    */
   {
     rules: {
-      '@stylistic/array-bracket-spacing': [
-        'error',
-        'never',
-      ],
       '@stylistic/arrow-parens': [
         'error',
         'always',
@@ -267,10 +263,6 @@ export default [
         'error',
         'always',
       ],
-      '@stylistic/function-paren-newline': [
-        'error',
-        'multiline',
-      ],
       '@stylistic/indent': [
         'error',
         2,
@@ -281,6 +273,23 @@ export default [
           afterColon: true,
           beforeColon: false,
           mode: 'strict',
+        },
+      ],
+      '@stylistic/list-style': [
+        'error',
+        {
+          overrides: {
+            '[]': {
+              singleLine: {
+                spacing: 'never',
+              },
+            },
+            '{}': {
+              singleLine: {
+                spacing: 'always',
+              },
+            },
+          },
         },
       ],
       '@stylistic/max-len': [
@@ -320,27 +329,6 @@ export default [
       '@stylistic/no-tabs': 'error',
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-whitespace-before-property': 'error',
-      '@stylistic/object-curly-newline': [
-        'error',
-        {
-          consistent: true,
-          multiline: true,
-        },
-      ],
-      '@stylistic/object-curly-spacing': [
-        'error',
-        'always',
-        {
-          arraysInObjects: true,
-          objectsInObjects: true,
-        },
-      ],
-      '@stylistic/object-property-newline': [
-        'error',
-        {
-          allowAllPropertiesOnSameLine: true,
-        },
-      ],
       '@stylistic/operator-linebreak': [
         'error',
         'before',
@@ -505,19 +493,17 @@ export default [
         },
       ],
       'unicorn/no-array-callback-reference': 'error',
-      'unicorn/no-array-for-each': 'error',
-      'unicorn/no-array-push-push': 'error',
       'unicorn/no-await-in-promise-methods': 'error',
       'unicorn/no-empty-file': 'error',
       'unicorn/no-for-loop': 'error',
-      'unicorn/no-hex-escape': 'error',
-      'unicorn/no-instanceof-array': 'error',
-      'unicorn/no-length-as-slice-end': 'error',
+      'unicorn/no-for-each': 'error',
+      'unicorn/no-instanceof-builtins': 'error',
       'unicorn/no-lonely-if': 'error',
       'unicorn/no-negation-in-equality-check': 'error',
       'unicorn/no-new-array': 'error',
       'unicorn/no-process-exit': 'error',
       'unicorn/no-unnecessary-await': 'error',
+      'unicorn/no-unnecessary-slice-end': 'error',
       'unicorn/no-unreadable-array-destructuring': 'error',
       'unicorn/no-unreadable-iife': 'error',
       'unicorn/no-useless-length-check': 'error',
@@ -557,6 +543,7 @@ export default [
       'unicorn/prefer-date-now': 'error',
       'unicorn/prefer-default-parameters': 'error',
       'unicorn/prefer-includes': 'error',
+      'unicorn/prefer-literal-ascii': 'error',
       'unicorn/prefer-logical-operator-over-ternary': 'error',
       'unicorn/prefer-math-trunc': 'error',
       'unicorn/prefer-modern-math-apis': 'error',
@@ -575,6 +562,7 @@ export default [
       'unicorn/prefer-optional-catch-binding': 'error',
       'unicorn/prefer-regexp-test': 'error',
       'unicorn/prefer-set-size': 'error',
+      'unicorn/prefer-single-call': 'error',
       'unicorn/prefer-spread': 'error',
       'unicorn/prefer-string-raw': 'error',
       'unicorn/prefer-string-replace-all': 'off',
@@ -589,6 +577,7 @@ export default [
         },
       ],
       'unicorn/prefer-type-error': 'error',
+      'unicorn/prefer-unicode-code-point-escapes': 'error',
       'unicorn/relative-url-style': [
         'error',
         'always', // always require the `./` prefix for explicitness
