@@ -30,8 +30,11 @@ function toggleTheme(theme) {
 
 function updateButtonLabel(btn) {
   if (!btn) return;
-  const suffix = is_mobile ? '' : ' mode';
-  btn.textContent = containsClass(Theme.Light) ? `dark${suffix}` : `light${suffix}`;
+  // On mobile, the "mode" suffix is hidden visually so screen readers will still announce the full label
+  const suffix = document.createElement('span');
+  suffix.textContent = ' mode';
+  if (is_mobile) suffix.className = 'visually-hidden';
+  btn.replaceChildren(containsClass(Theme.Light) ? 'dark' : 'light', suffix);
 }
 
 export function initThemeHandler() {

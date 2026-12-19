@@ -15,7 +15,7 @@ function initTitleResizeListener() {
       }
       onResizeCallback(true);
     } else {
-      title.style.fontSize = undefined;
+      title.style.fontSize = '';
       onResizeCallback(false);
     }
   });
