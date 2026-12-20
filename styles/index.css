@@ -42,12 +42,12 @@
   /* stylelint-enable */
 
   --bg-color: #e4e4e7;
-  --border-color: #09090b;
-  --border-muted-color: rgb(0 0 0 / 25%);
+  --border-color: var(--text-color);
+  --border-muted-color: #8c8c8f;
   --box-shadow-color: var(--border-color);
   --link-color: var(--text-color);
   --link-hover-color: #d1335b;
-  --svg-alt-color: #52525c;
+  --svg-alt-color: var(--text-muted-color);
   --svg-alt-hover-color: #da5d7c;
   --text-color: #09090b;
   --text-muted-color: #52525c;
@@ -56,11 +56,11 @@
 .dark {
   --bg-color: #09090b; /* 18181b */
   --border-color: #3f3f46;
-  --border-muted-color: rgb(255 255 255 / 15%);
+  --border-muted-color: var(--border-color);
   --box-shadow-color: var(--border-color);
   --link-color: var(--text-color);
   --link-hover-color: #da5d7c;
-  --svg-alt-color: #9f9fa9;
+  --svg-alt-color: var(--text-muted-color);
   --svg-alt-hover-color: #d1335b;
   --text-color: #e4e4e7;
   --text-muted-color: #9f9fa9;
@@ -273,7 +273,6 @@ ul {
   margin: 0;
   font-family: var(--title-font-family);
   font-size: 4rem;
-  font-weight: 700;
 
   @media (--mobile) {
     font-size: 3rem;
@@ -328,7 +327,7 @@ ul {
   & .list-container-note {
     margin: 1rem 0 0;
     padding-top: 0.5rem;
-    border-top: 1px solid var(--border-muted-color);
+    border-top: 1px dashed var(--border-muted-color);
 
     font-size: 0.75rem;
     font-style: italic;
