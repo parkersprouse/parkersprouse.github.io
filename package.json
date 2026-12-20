@@ -24,6 +24,7 @@
     "preview": "vite preview --mode production --port 8080",
     "prebuild": "pnpm run clean:dist",
     "build": "vite build --mode production",
+    "predeploy": "pnpm run build",
     "deploy": "gh workflow run build-site.yml",
     "lint": "pnpm run lint:css && pnpm run lint:js",
     "lint:fix": "pnpm run lint:css:fix && pnpm run lint:js:fix",
@@ -35,9 +36,6 @@
     "clean": "rimraf -I -g node_modules",
     "clean:hard": "rimraf -I -g pnpm-lock.yaml && pnpm run clean",
     "clean:dist": "rimraf -I -g dist"
-  },
-  "dependencies": {
-    "sanitize.css": "^13.0.0"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",

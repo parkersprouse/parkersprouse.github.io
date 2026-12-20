@@ -8,6 +8,7 @@ export default {
     'node_modules/**/*',
     'dist/**/*',
     'styles/_apple.css',
+    'styles/sanitize.css/**/*',
   ],
   plugins: [
     '@stylistic/stylelint-plugin',
